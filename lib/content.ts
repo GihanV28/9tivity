@@ -1,300 +1,120 @@
-// All copy for the 9tivity site. Sourced verbatim from the design reference
-// (`9tivity Agency.html`). Do not edit copy here without checking the reference.
+export type Service = {
+  slug: string;
+  name: string;
+  title: string;
+  description: string;
+  summary: string;
+  answer: string;
+  includes: { title: string; text: string }[];
+  measures: string[];
+  faqs: { q: string; a: string }[];
+};
 
-export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Courses", href: "#courses" },
-  { label: "Contact", href: "#contact" },
+export const services: Service[] = [
+  {
+    slug: "business-audit",
+    name: "Business Growth Audit",
+    title: "Business Growth Audit for Sri Lankan Businesses",
+    description:
+      "A review of your website, search visibility, tracking, Google Business Profile and sales follow-up, ending in a prioritised growth plan.",
+    summary: "Find where enquiries and sales are leaking before you spend more on marketing.",
+    answer:
+      "A business growth audit checks how customers find you, what happens when they arrive and how you follow up. You get a written, prioritised list of what to fix first and why.",
+    includes: [
+      { title: "Visibility", text: "Search results, AI answers, Google Maps and your social pages." },
+      { title: "Website and store", text: "Speed, mobile experience, enquiry and checkout paths." },
+      { title: "Tracking", text: "GA4, Search Console, Meta Pixel and, for online stores, Merchant Center." },
+      { title: "Operations", text: "How leads, orders and customer records move, and where software would save time." },
+    ],
+    measures: ["Baseline traffic and enquiries", "Tracking gaps found", "Prioritised actions with owners"],
+    faqs: [
+      { q: "What do you need from me?", a: "Your website and social links. For the full audit, view-only access to the analytics and business accounts you already have." },
+      { q: "Do I have to buy anything after the audit?", a: "No. The plan is yours, and you can act on it with us, your own team or another supplier." },
+    ],
+  },
+  {
+    slug: "seo-aeo-geo",
+    name: "SEO, AEO and GEO",
+    title: "SEO, AEO and GEO Services in Sri Lanka",
+    description:
+      "Get found on Google, Google Maps and AI answers. Technical SEO, local SEO, answer and generative engine optimisation, reported monthly.",
+    summary: "Get found on Google, on Maps and in AI-generated answers.",
+    answer:
+      "SEO helps your pages rank in search results. AEO (answer engine optimisation) structures content so it can be quoted as a direct answer. GEO (generative engine optimisation) helps AI tools understand and mention your business. They share one foundation: a fast, clear, trustworthy website.",
+    includes: [
+      { title: "Technical SEO", text: "Crawling, indexing, speed, structured data and site structure." },
+      { title: "Local SEO", text: "Google Business Profile, categories, service areas, reviews and consistent contact details." },
+      { title: "Answer content", text: "Pages that answer the questions your buyers actually ask." },
+      { title: "Store SEO", text: "Product and category pages, plus Merchant Center product feeds." },
+    ],
+    measures: ["Search Console clicks and impressions", "Ranking for agreed queries", "Calls, direction requests and enquiries"],
+    faqs: [
+      { q: "Can you guarantee the first position on Google?", a: "No. Nobody can honestly guarantee a ranking. We commit to specific work and report what changed." },
+      { q: "How long does SEO take?", a: "Technical fixes can be picked up within weeks. Meaningful ranking and enquiry growth usually takes several months, depending on competition." },
+    ],
+  },
+  {
+    slug: "content-creation",
+    name: "Content and Digital Presence",
+    title: "Content Creation and Digital Presence in Sri Lanka",
+    description:
+      "Content planning, posts, short video and business profile setup that keeps your brand active and feeds enquiries into one funnel.",
+    summary: "Stay visible with content that leads somewhere: an enquiry, a booking or an order.",
+    answer:
+      "Digital presence is every place a customer checks before trusting you: your website, Google Business Profile and social pages. We keep them consistent, active and connected to a way to enquire.",
+    includes: [
+      { title: "Plan", text: "A monthly content calendar tied to your offers and busy seasons." },
+      { title: "Create", text: "Posts, short video scripts and edits, and website articles." },
+      { title: "Profiles", text: "Google Business Profile, Facebook, Instagram and LinkedIn setup and upkeep." },
+      { title: "Promote", text: "Meta and Google campaigns with the Meta Pixel and conversions configured. Ad spend is separate." },
+    ],
+    measures: ["Reach and profile actions", "Website visits from content", "Enquiries and cost per enquiry"],
+    faqs: [
+      { q: "Which platforms should my business be on?", a: "The ones your customers use to decide. We start with one or two and do them properly." },
+      { q: "Is ad spend included?", a: "No. You pay the ad platform directly, so you always see where the money goes." },
+    ],
+  },
+  {
+    slug: "software-solutions",
+    name: "Websites and Software Solutions",
+    title: "Websites, Online Stores and Business Software in Sri Lanka",
+    description:
+      "Conversion-focused websites, online stores, web apps and workflow automation built to support how your business sells and operates.",
+    summary: "Websites, stores and tools that turn attention into orders and cut manual work.",
+    answer:
+      "We build the system your growth plan calls for: a website that collects enquiries, a store that takes orders, or a web app that replaces spreadsheets and repeated manual steps.",
+    includes: [
+      { title: "Business websites", text: "Fast, mobile-first pages with clear enquiry and WhatsApp paths." },
+      { title: "Online stores", text: "Catalogue, payments, delivery rules and product feeds." },
+      { title: "Web apps and POS", text: "Custom tools for bookings, orders, stock and billing." },
+      { title: "Automation", text: "Lead capture into a CRM, follow-up messages and reporting dashboards." },
+    ],
+    measures: ["Conversion rate", "Page speed", "Hours of manual work removed"],
+    faqs: [
+      { q: "Do I need a new website?", a: "Not always. If your current one can be fixed for less, the audit will say so." },
+      { q: "Who owns the website and accounts?", a: "You do, on full payment. Analytics, ad and business accounts are set up under your business." },
+    ],
+  },
 ];
 
-export const overlayLinks = [
-  { num: "01", label: "Services", href: "#services" },
-  { num: "02", label: "Work", href: "#work" },
-  { num: "03", label: "Courses", href: "#courses" },
-  { num: "04", label: "Clients", href: "#tst" },
-  { num: "05", label: "Contact", href: "#contact" },
+export const steps = [
+  { title: "Check", text: "A free first look at your website, Google presence and tracking, with the biggest gaps pointed out." },
+  { title: "Audit and plan", text: "A full review with your data, turned into a written growth plan with priorities and a quote." },
+  { title: "Build", text: "We fix the foundations: website, profiles, tracking and any software the plan needs." },
+  { title: "Grow", text: "A monthly cycle of content, search work and campaigns, reviewed against your numbers." },
 ];
 
-export const overlayFooter = [
-  "Colombo, Sri Lanka",
-  "hello@9tivity.lk",
-  "+94 77 XXX XXXX",
-  "© 2026",
+export const stack = [
+  { name: "Google Analytics 4", use: "What visitors do and which channels bring enquiries." },
+  { name: "Search Console", use: "The searches that show your site and the pages Google can index." },
+  { name: "Business Profile", use: "How you appear on Google Search and Maps." },
+  { name: "Merchant Center", use: "Product listings on Google, for businesses selling online." },
+  { name: "Meta Pixel", use: "Which Facebook and Instagram ads lead to action." },
 ];
 
-export const hero = {
-  wordmark: "9tivity",
-  meta: ["Software Engineering Studio", "Colombo · Sri Lanka", "Est. 2022"],
-  eyebrow: "Engineering Tomorrow's Solutions",
-  lead: "From POS systems to enterprise ERP, web to mobile — we build software that drives real business growth.",
-  ctas: [
-    { label: "Explore Services", href: "#services", variant: "solid" as const },
-    { label: "Get a Free Consultation", href: "#contact", variant: "ghost" as const },
-  ],
-  mediaCaption: "studio / team photograph — full bleed",
-  marquee: [
-    "POS Systems",
-    "ERP Solutions",
-    "Web Development",
-    "Mobile Apps",
-    "Academic Courses",
-    "IT Consultation",
-  ],
-};
-
-export const services = {
-  eyebrow: "What We Do",
-  headingLines: ["Compre", "hensive"],
-  lead: "Comprehensive software solutions — from enterprise-grade systems to cutting-edge mobile apps, every solution is crafted with precision and purpose.",
-  rows: [
-    {
-      num: "01",
-      title: "POS Systems",
-      desc: "Powerful point-of-sale solutions for retail, hospitality and F&B — with real-time analytics and seamless cloud sync.",
-      go: "#contact",
-    },
-    {
-      num: "02",
-      title: "ERP Solutions",
-      desc: "End-to-end enterprise resource planning that unifies finance, HR, inventory and operations in one powerful platform.",
-      go: "#contact",
-    },
-    {
-      num: "03",
-      title: "Web Development",
-      desc: "Stunning, high-performance websites and web apps built with modern stacks that scale alongside your ambition.",
-      go: "#contact",
-    },
-    {
-      num: "04",
-      title: "Mobile Applications",
-      desc: "Native and cross-platform iOS & Android apps designed for exceptional UX and rock-solid performance at any scale.",
-      go: "#contact",
-    },
-    {
-      num: "05",
-      title: "Academic IT Courses",
-      desc: "Hands-on, industry-ready courses in programming, web development and software engineering for the next generation.",
-      go: "#courses",
-    },
-    {
-      num: "06",
-      title: "IT Consultation",
-      desc: "Strategic technology consulting to align your digital roadmap with business goals — from architecture reviews to vendor selection.",
-      go: "#contact",
-    },
-  ],
-};
-
-export const stats = {
-  eyebrow: "Our Impact",
-  headingLines: ["Why", "9tivity"],
-  lead: "We measure our success by the growth we create for clients and students across Sri Lanka and beyond.",
-  counters: [
-    { target: 50, label: "Projects Delivered" },
-    { target: 200, label: "Students Trained" },
-    { target: 35, label: "Happy Clients" },
-    { target: 4, label: "Years of Excellence" },
-  ],
-  differentiators: [
-    {
-      letter: "A",
-      title: "Fast Delivery, Zero Compromise",
-      desc: "Agile methodology + rigorous QA ensures every release ships on time and production-ready, without sacrificing quality.",
-    },
-    {
-      letter: "B",
-      title: "Enterprise-Grade Security",
-      desc: "Best practices in security, data protection and compliance are baked into every system we build — your data is always safe.",
-    },
-    {
-      letter: "C",
-      title: "Dedicated Local Support",
-      desc: "Based in Sri Lanka, we offer real-time support in your time zone with a team that genuinely cares about your success.",
-    },
-  ],
-};
-
-export type ProjectCategory = "web" | "mobile" | "enterprise";
-
-export const work = {
-  eyebrow: "Our Work",
-  headingLines: ["Featured", "Projects"],
-  filters: [
-    { label: "All", value: "all" as const },
-    { label: "Web", value: "web" as const },
-    { label: "Mobile", value: "mobile" as const },
-    { label: "Enterprise", value: "enterprise" as const },
-  ],
-  projects: [
-    {
-      category: "web" as ProjectCategory,
-      title: "RetailPro E-Commerce Platform",
-      categoryLabel: "Web",
-      caption: "retailpro storefront screenshot",
-      tags: ["React", "Node.js", "MongoDB"],
-    },
-    {
-      category: "enterprise" as ProjectCategory,
-      title: "Manufacturing ERP System",
-      categoryLabel: "Enterprise",
-      caption: "erp dashboard screenshot",
-      tags: ["Laravel", "Vue.js", "MySQL"],
-    },
-    {
-      category: "mobile" as ProjectCategory,
-      title: "FoodLink Delivery App",
-      categoryLabel: "Mobile",
-      caption: "foodlink app screens",
-      tags: ["Flutter", "Firebase", "Stripe"],
-    },
-    {
-      category: "enterprise" as ProjectCategory,
-      title: "HotelSync POS Solution",
-      categoryLabel: "Enterprise",
-      caption: "hotelsync pos terminal photo",
-      tags: ["Electron", "React", "SQLite"],
-    },
-    {
-      category: "web" as ProjectCategory,
-      title: "LexaLaw Corporate Portal",
-      categoryLabel: "Web",
-      caption: "lexalaw portal screenshot",
-      tags: ["Next.js", "Tailwind", "Prisma"],
-    },
-    {
-      category: "mobile" as ProjectCategory,
-      title: "FitTrack Wellness App",
-      categoryLabel: "Mobile",
-      caption: "fittrack app screens",
-      tags: ["React Native", "Node.js", "PostgreSQL"],
-    },
-  ],
-};
-
-export const courses = {
-  eyebrow: "Learn With Us",
-  headingLines: ["Academic", "Courses"],
-  lead: "Industry-aligned programs taught by practicing engineers. Build real skills, launch real careers.",
-  items: [
-    {
-      num: "01",
-      level: "Beginner",
-      title: "Full-Stack Web Development",
-      desc: "Master HTML, CSS, JavaScript, React and Node.js. Build real-world projects from day one with hands-on labs and live mentorship.",
-      duration: "12 Weeks",
-      batch: "20 / Batch",
-    },
-    {
-      num: "02",
-      level: "Intermediate",
-      title: "Mobile App Development",
-      desc: "Build cross-platform apps with Flutter and React Native. State management, API integration, and deployment to App Store & Play Store.",
-      duration: "10 Weeks",
-      batch: "15 / Batch",
-    },
-    {
-      num: "03",
-      level: "Advanced",
-      title: "Enterprise Systems & ERP Design",
-      desc: "Enterprise architecture, database design, system integration, and building production-grade ERP modules — with real business case studies.",
-      duration: "16 Weeks",
-      batch: "12 / Batch",
-    },
-  ],
-};
-
-export const testimonials = {
-  eyebrow: "Client Reviews",
-  headingLines: ["What", "Clients Say"],
-  items: [
-    {
-      quote:
-        "“9tivity transformed our retail operations completely. The POS system is intuitive, fast, and our staff adopted it within days.”",
-      name: "Roshan Fernando",
-      company: "Ceylon Retail Group, Colombo",
-    },
-    {
-      quote:
-        "“The ERP they built has streamlined everything — procurement to payroll. Operational efficiency improved by over 40% in the first quarter.”",
-      name: "Priya Wickramasinghe",
-      company: "Apex Manufacturing Ltd.",
-    },
-    {
-      quote:
-        "“I enrolled in the Full-Stack course and landed a junior developer role within 2 months of graduating. The project-based approach made the difference.”",
-      name: "Dilshan Jayawardena",
-      company: "Course Graduate → Junior Developer",
-    },
-    {
-      quote:
-        "“Our mobile app exceeded every expectation. 9tivity understands both technology and business strategy — that combination is incredibly rare.”",
-      name: "Amaya Silva",
-      company: "Founder, HealthBridge App",
-    },
-  ],
-};
-
-export const contact = {
-  eyebrow: "Start a Project",
-  heading: "Let's Build",
-  lead: "Ready to transform your business with technology that actually works? Let's talk.",
-  info: [
-    { label: "Location", value: "Colombo, Sri Lanka" },
-    { label: "Email", value: "hello@9tivity.lk" },
-    { label: "Phone", value: "+94 77 XXX XXXX" },
-    { label: "Business Hours", value: "Mon–Fri, 9am–6pm (IST)" },
-  ],
-  serviceOptions: [
-    "POS System",
-    "ERP Solution",
-    "Web Development",
-    "Mobile App",
-    "Academic Course",
-    "IT Consultation",
-  ],
-};
-
-export const footer = {
-  brandBlurb:
-    "Sri Lanka's forward-thinking software engineering studio — building systems that power businesses and educating the engineers of tomorrow.",
-  socials: ["LinkedIn", "Facebook", "Instagram", "GitHub"],
-  columns: [
-    {
-      title: "Services",
-      links: [
-        { label: "POS Systems", href: "#services" },
-        { label: "ERP Solutions", href: "#services" },
-        { label: "Web Development", href: "#services" },
-        { label: "Mobile Apps", href: "#services" },
-        { label: "IT Consultation", href: "#services" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { label: "About Us", href: "#" },
-        { label: "Portfolio", href: "#work" },
-        { label: "Courses", href: "#courses" },
-        { label: "Reviews", href: "#tst" },
-        { label: "Contact", href: "#contact" },
-      ],
-    },
-    {
-      title: "Courses",
-      links: [
-        { label: "Full-Stack Web Dev", href: "#courses" },
-        { label: "Mobile App Dev", href: "#courses" },
-        { label: "Enterprise Systems", href: "#courses" },
-        { label: "View All Courses", href: "#courses" },
-      ],
-    },
-  ],
-  wordmark: "9tivity",
-  copyright: "© 2026 9tivity (Pvt) Ltd — Made in Sri Lanka",
-  legal: [
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms of Service", href: "#" },
-  ],
-};
+export const faqs = [
+  { q: "What is a growth plan?", a: "A written list of what to do over the next few months to win more customers, in priority order, with what each step costs and how it will be measured." },
+  { q: "Who do you work with?", a: "Small and growing businesses that want more enquiries, bookings or online orders, in Sri Lanka and remotely." },
+  { q: "Where are you based?", a: "Colombo, Sri Lanka." },
+  { q: "What if I have no website or tracking yet?", a: "That is a normal starting point. The plan begins with the foundations." },
+];

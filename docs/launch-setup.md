@@ -1,0 +1,44 @@
+# Launch setup
+
+Set variables in Vercel (Project > Settings > Environment Variables), then redeploy.
+
+## 1. Enquiry form (do this first)
+The form posts JSON to `LEAD_WEBHOOK_URL` and shows success only if the reply is `{"ok": true}`.
+
+Free option using a Google Sheet: create a sheet, open Extensions > Apps Script, paste the code below,
+set your own secret, then Deploy > New deployment > Web app (execute as you, access: anyone).
+
+```js
+const SECRET = "choose-a-long-random-string";
+const FIELDS = ["receivedAt","name","email","phone","website","service","message","page","utm_source","utm_medium","utm_campaign"];
+
+function doPost(e) {
+  const d = JSON.parse(e.postData.contents);
+  if (d.secret !== SECRET) return reply(false);
+  // Prefix formula-like input so the sheet stores it as text.
+  const row = FIELDS.map(k => /^[=+\-@]/.test(d[k] || "") ? "'" + d[k] : d[k] || "");
+  SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].appendRow(row);
+  MailApp.sendEmail("info@9tivity.com", "New enquiry: " + d.name, row.join("\n"));
+  return reply(true);
+}
+function reply(ok) {
+  return ContentService.createTextOutput(JSON.stringify({ ok })).setMimeType(ContentService.MimeType.JSON);
+}
+```
+Set `LEAD_WEBHOOK_URL` to the web app URL and `LEAD_WEBHOOK_SECRET` to the same secret.
+Send a test enquiry and confirm both the row and the email arrive.
+
+## 2. Measurement
+| Tool | Action |
+|---|---|
+| GA4 | Create a web stream, set `NEXT_PUBLIC_GA4_ID`. Mark `generate_lead`, `contact_whatsapp`, `contact_email` as key events. |
+| Search Console | Add a Domain property (DNS record in Vercel), submit `/sitemap.xml`. `GOOGLE_SITE_VERIFICATION` is only needed for a URL-prefix property. |
+| Meta Pixel | Create in Events Manager, set `NEXT_PUBLIC_META_PIXEL_ID`, check `Lead` and `Contact` in Test Events. |
+| Google Business Profile | Create as a service-area business if clients do not visit you. Use the same name, email and phone as the site. |
+| Merchant Center | Not needed for 9tivity itself (it lists products, not services). Use it for client online stores. |
+
+## 3. Before sending traffic
+- Set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+- Confirm info@9tivity.com receives mail.
+- Add social profile links once the pages exist.
+- Add case studies and testimonials only from real clients who agreed to be named.
