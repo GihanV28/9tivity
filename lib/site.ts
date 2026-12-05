@@ -7,6 +7,14 @@ export const site = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
 };
 
+// Official profiles. Used for footer/contact links and JSON-LD `sameAs`.
+// Instagram is left out on purpose: the account is unavailable.
+export const socials = [
+  { name: "YouTube", url: "https://www.youtube.com/@9tivity" },
+  { name: "Facebook", url: "https://www.facebook.com/share/1A4S6vs3xX/" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/9tivity/" },
+] as const;
+
 export const whatsappHref = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi 9tivity, I'd like a growth check for my business.")}`
   : "";

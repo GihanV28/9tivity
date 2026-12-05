@@ -474,6 +474,8 @@ a.srow { color: var(--paper); }
 /* FORM EXTRAS, CONSENT */
 #contact a:not(.btn) { color: var(--ink); text-decoration: underline; }
 .ci a { font-weight: 700; }
+.ci-socials { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.ci-socials a { display: inline-block; padding: 4px 0; }
 .hp { position: absolute; left: -9999px; }
 .fg input:focus-visible, .fg select:focus-visible, .fg textarea:focus-visible { outline: 2px solid #356812; outline-offset: 2px; }
 .linkbtn { background: none; border: 0; color: var(--paper); font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointer; padding: 0; }

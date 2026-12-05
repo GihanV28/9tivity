@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import Tracking from "@/components/Tracking";
 import JsonLd from "@/components/JsonLd";
 import { services } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, socials } from "@/lib/site";
 
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
 const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono", display: "swap" });
@@ -39,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             address: { "@type": "PostalAddress", addressLocality: "Colombo", addressCountry: "LK" },
             areaServed: "LK",
             knowsAbout: services.map((s) => s.name),
+            sameAs: socials.map((s) => s.url),
           }}
         />
         <Header />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { services } from "@/lib/content";
-import { site, whatsappHref } from "@/lib/site";
+import { site, socials, whatsappHref } from "@/lib/site";
 import CookieSettings from "@/components/CookieSettings";
 
 export default function Footer() {
@@ -26,6 +26,14 @@ export default function Footer() {
             {whatsappHref && <li><a href={whatsappHref}>WhatsApp</a></li>}
             <li><Link href="/privacy">Privacy</Link></li>
             <CookieSettings />
+          </ul>
+        </div>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            {socials.map((s) => (
+              <li key={s.name}><a href={s.url} target="_blank" rel="me noopener noreferrer">{s.name}</a></li>
+            ))}
           </ul>
         </div>
       </div>
