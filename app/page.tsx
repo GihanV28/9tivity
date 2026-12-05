@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
+import HeroParticles from "@/components/HeroParticles";
 import { faqs, services, stack, steps } from "@/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <section id="hero">
+        <HeroParticles />
         <p className="eyebrow">Growth partner for businesses · Colombo, Sri Lanka</p>
         <h1 className="display h-xl">Get found.<br />Get enquiries.<br /><span className="acc">Grow.</span></h1>
         <p className="lead">9tivity builds growth plans for businesses, then delivers them: digital presence, content, SEO, AEO and GEO, websites and software, all measured against your numbers.</p>
