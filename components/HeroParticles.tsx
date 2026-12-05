@@ -3,23 +3,23 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Decorative particle version of the 9tivity banner for the empty right side of the hero:
- * grain drifts in and assembles into the "9TIVITY" wordmark over a soft green glow,
- * then keeps drifting gently. Particles near the pointer scatter and flow back.
+ * Decorative particle version of the 9tivity banner for the empty right side of the hero,
+ * lined up with the call-to-action buttons:
+ * - a cloud of green particles that keeps floating on its own (the banner's green glow), and
+ * - grain that drifts in and assembles into the "9TIVITY" wordmark on top of it.
+ * Both scatter away from the pointer and flow back.
  *
- * - Fits itself into the free space right of the headline; hidden when that space is too narrow
- *   and below 1000px wide (see .hero-fx in globals.css).
- * - Reduced motion: draws the assembled wordmark once, no animation.
- * - Pauses while the hero is off screen.
+ * Hidden below 1000px wide or when the free space is too narrow; static with reduced motion;
+ * paused while the hero is off screen.
  */
 
 const WORD = "9TIVITY";
 const MIN_REGION = 340; // px of free space needed to show the effect
 const INK = "242, 242, 237"; // --paper
-const GREEN = "106, 191, 46"; // --accent
+const GREENS = ["106, 191, 46", "132, 214, 70", "84, 160, 31"]; // accent, lighter, darker
 
-type P = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; ph: number; start: number; a: number; g: boolean };
-type G = { x: number; y: number; a: number; s: number };
+type Letter = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; ph: number; start: number; a: number; g: boolean };
+type Cloud = { x: number; y: number; vx: number; vy: number; bx: number; by: number; ph: number; amp: number; a: number; s: number; c: number };
 
 export default function HeroParticles() {
   const wrap = useRef<HTMLDivElement>(null);
@@ -37,10 +37,10 @@ export default function HeroParticles() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const wide = window.matchMedia("(min-width: 1000px)");
 
-    let W = 0, H = 0, dpr = 1;
-    let parts: P[] = [];
-    let grain: G[] = [];
-    let area = { x: 0, y: 0, w: 0, h: 0 }; // glow / grain bounds
+    let W = 0, H = 0;
+    let letters: Letter[] = [];
+    let cloud: Cloud[] = [];
+    let centre = { x: 0, y: 0, rx: 0, ry: 0 };
     let raf = 0, running = false, visible = true, introAt = 0, introDone = false;
     const mouse = { x: -9999, y: -9999 };
 
@@ -50,44 +50,49 @@ export default function HeroParticles() {
       if (!wide.matches) { box!.dataset.on = "0"; return; }
 
       const h1 = hero!.querySelector("h1");
-      if (!h1) return;
+      const cta = hero!.querySelector(".hero-cta");
+      if (!h1 || !cta) return;
       const family = getComputedStyle(h1).fontFamily;
       try { await document.fonts.load(`900 100px ${family}`); } catch {}
 
       const hr = hero!.getBoundingClientRect();
-      // Right edge of the actual text (block elements span the full width).
+      const cr = cta.getBoundingClientRect();
+      const cy = (cr.top + cr.bottom) / 2 - hr.top; // line up with the buttons
+
+      // Free space: right of any text that shares the wordmark's vertical band.
+      const band = [cy - 90, cy + 90];
       let textRight = 0;
       for (const el of hero!.querySelectorAll(":scope > :not(.hero-fx)")) {
         const range = document.createRange();
         range.selectNodeContents(el);
-        textRight = Math.max(textRight, range.getBoundingClientRect().right - hr.left);
+        for (const r of range.getClientRects()) {
+          const top = r.top - hr.top, bottom = r.bottom - hr.top;
+          if (bottom > band[0] && top < band[1]) textRight = Math.max(textRight, r.right - hr.left);
+        }
       }
       const padR = parseFloat(getComputedStyle(hero!).paddingRight) || 0;
-      const h1r = h1.getBoundingClientRect();
-      const left = textRight + 48;
       const right = hr.width - padR;
+      const left = textRight + 64;
       const regionW = right - left;
       if (regionW < MIN_REGION) { box!.dataset.on = "0"; return; }
 
       W = hr.width; H = hr.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas!.width = Math.round(W * dpr);
       canvas!.height = Math.round(H * dpr);
       canvas!.style.width = `${W}px`;
       canvas!.style.height = `${H}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fit the wordmark into the region.
+      // Fit the wordmark into the region, right-aligned with the content edge.
       const off = document.createElement("canvas");
       const o = off.getContext("2d", { willReadFrequently: true })!;
-      let size = 200;
       const setFont = (s: number) => {
         o.font = `900 ${s}px ${family}`;
         if ("letterSpacing" in o) (o as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${-0.045 * s}px`;
       };
-      setFont(size);
-      const targetW = Math.min(regionW, 760);
-      size = Math.floor((size * targetW) / o.measureText(WORD).width);
+      setFont(200);
+      const size = Math.floor((200 * Math.min(regionW, 760)) / o.measureText(WORD).width);
       setFont(size);
       const m = o.measureText(WORD);
       const tw = Math.ceil(m.width);
@@ -95,12 +100,8 @@ export default function HeroParticles() {
       off.width = tw + 4; off.height = th + 4;
       setFont(size); // resizing a canvas resets its state
       o.fillStyle = "#fff";
-      o.textBaseline = "alphabetic";
       o.fillText(WORD, 2, 2 + m.actualBoundingBoxAscent);
-
-      // Centre on the headline block, vertically.
-      const cy = (h1r.top + h1r.bottom) / 2 - hr.top;
-      const ox = left + (regionW - tw) / 2;
+      const ox = right - tw;
       const oy = cy - th / 2;
 
       const step = Math.max(3, Math.round(size / 48));
@@ -110,33 +111,42 @@ export default function HeroParticles() {
         for (let x = 0; x < off.width; x += step)
           if (data[(y * off.width + x) * 4 + 3] > 128) targets.push({ x: ox + x, y: oy + y });
 
-      // Glow and grain stay inside the free region so they never sit behind the headline.
-      const ax0 = Math.max(left - 16, ox - tw * 0.25);
-      const ax1 = Math.min(W, ox + tw * 1.25);
-      area = { x: ax0, y: oy - th * 1.6, w: ax1 - ax0, h: th * 4.2 };
-      glow!.style.cssText = `left:${area.x}px;top:${area.y}px;width:${area.w}px;height:${area.h}px`;
+      // Green cloud: an ellipse behind the wordmark, kept inside the hero and clear of the text.
+      const cx = ox + tw / 2;
+      const rx = Math.min(tw * 0.68, cx - left);
+      const ry = Math.max(th, Math.min(th * 2.2, cy - 10, H - cy - 10));
+      centre = { x: cx, y: cy, rx, ry };
+      glow!.style.cssText = `left:${cx - rx}px;top:${cy - ry * 1.15}px;width:${rx * 2}px;height:${ry * 2.3}px`;
 
       const firstRun = !introDone;
-      parts = targets.map((t) => {
-        // Start scattered around the glow, then assemble in a left-to-right sweep.
-        const sx = area.x + Math.random() * area.w;
-        const sy = area.y + Math.random() * area.h;
+      const animateIn = firstRun && !reduced;
+      letters = targets.map((t) => ({
+        // Start scattered around the cloud, then assemble in a left-to-right sweep.
+        x: animateIn ? cx + (Math.random() * 2 - 1) * rx : t.x,
+        y: animateIn ? cy + (Math.random() * 2 - 1) * ry : t.y,
+        vx: 0, vy: 0, tx: t.x, ty: t.y,
+        ph: Math.random() * Math.PI * 2,
+        start: ((t.x - ox) / tw) * 900 + Math.random() * 350,
+        a: 0.75 + Math.random() * 0.25,
+        g: Math.random() < 0.08,
+      }));
+
+      const n = Math.round(Math.min(2600, Math.max(900, (rx * ry) / 55)));
+      cloud = Array.from({ length: n }, () => {
+        // Denser towards the middle, like a glow.
+        const r = Math.min(1, Math.sqrt(-2 * Math.log(Math.random() || 1e-6)) * 0.42);
+        const ang = Math.random() * Math.PI * 2;
+        const bx = cx + Math.cos(ang) * r * rx;
+        const by = cy + Math.sin(ang) * r * ry;
         return {
-          x: firstRun && !reduced ? sx : t.x,
-          y: firstRun && !reduced ? sy : t.y,
-          vx: 0, vy: 0, tx: t.x, ty: t.y,
+          x: bx, y: by, vx: 0, vy: 0, bx, by,
           ph: Math.random() * Math.PI * 2,
-          start: ((t.x - ox) / tw) * 900 + Math.random() * 350,
-          a: 0.55 + Math.random() * 0.45,
-          g: Math.random() < 0.12,
+          amp: 10 + Math.random() * 28,
+          a: (0.22 + Math.random() * 0.4) * (1 - r * 0.6),
+          s: 1.4 + Math.random() * 1.6,
+          c: Math.floor(Math.random() * GREENS.length),
         };
       });
-      grain = Array.from({ length: Math.round(area.w * area.h / 1300) }, () => ({
-        x: area.x + Math.random() * area.w,
-        y: area.y + Math.random() * area.h,
-        a: 0.18 + Math.random() * 0.45,
-        s: 0.8 + Math.random() * 0.9,
-      }));
 
       box!.dataset.on = "1";
       if (reduced) { draw(0, false); return; }
@@ -144,61 +154,65 @@ export default function HeroParticles() {
       start();
     }
 
-    // Cheap flow field: angle varies smoothly over space and time.
-    const flow = (x: number, y: number, t: number) =>
-      Math.sin(x * 0.006 + t * 0.0004) * Math.cos(y * 0.007 - t * 0.0003) * Math.PI * 2;
+    function push(p: { x: number; y: number; vx: number; vy: number }, radius: number, strength: number) {
+      const mx = p.x - mouse.x, my = p.y - mouse.y;
+      const d2 = mx * mx + my * my;
+      if (d2 < radius * radius) {
+        const d = Math.sqrt(d2) || 1;
+        const f = ((radius - d) / radius) * strength;
+        p.vx += (mx / d) * f;
+        p.vy += (my / d) * f;
+      }
+    }
 
     function draw(now: number, animate: boolean) {
       ctx!.clearRect(0, 0, W, H);
       const t = now - introAt;
 
-      // Ambient grain flowing around the glow.
-      ctx!.fillStyle = `rgb(${GREEN})`;
-      for (const g of grain) {
+      // Floating green cloud (additive, so overlapping grain glows).
+      const fade = animate ? Math.min(1, t / 1400) : 1;
+      const swayX = Math.sin(now * 0.00023) * centre.rx * 0.07;
+      const swayY = Math.cos(now * 0.00031) * centre.ry * 0.1;
+      ctx!.globalCompositeOperation = "lighter";
+      for (const c of cloud) {
         if (animate) {
-          const ang = flow(g.x, g.y, now);
-          g.x += Math.cos(ang) * 0.35 + 0.12;
-          g.y += Math.sin(ang) * 0.35;
-          if (g.x > area.x + area.w) g.x = area.x;
-          if (g.x < area.x) g.x = area.x + area.w;
-          if (g.y > area.y + area.h) g.y = area.y;
-          if (g.y < area.y) g.y = area.y + area.h;
+          const hx = c.bx + swayX + Math.sin(now * 0.0005 + c.ph) * c.amp;
+          const hy = c.by + swayY + Math.cos(now * 0.0004 + c.ph * 1.3) * c.amp * 0.6;
+          c.vx = (c.vx + (hx - c.x) * 0.012) * 0.92;
+          c.vy = (c.vy + (hy - c.y) * 0.012) * 0.92;
+          push(c, 130, 1.6);
+          c.x += c.vx;
+          c.y += c.vy;
         }
-        ctx!.globalAlpha = g.a;
-        ctx!.fillRect(g.x, g.y, g.s, g.s);
+        ctx!.globalAlpha = c.a * fade;
+        ctx!.fillStyle = `rgb(${GREENS[c.c]})`;
+        ctx!.fillRect(c.x, c.y, c.s, c.s);
       }
+      ctx!.globalCompositeOperation = "source-over";
 
-      // Wordmark particles.
+      // Wordmark.
       let settled = true;
-      for (const p of parts) {
-        if (animate) {
+      if (animate) {
+        for (const p of letters) {
           if (t < p.start) {
-            const ang = flow(p.x, p.y, now);
-            p.x += Math.cos(ang) * 0.4;
-            p.y += Math.sin(ang) * 0.4;
+            p.x += Math.sin(p.y * 0.01 + now * 0.001) * 0.5;
+            p.y += Math.cos(p.x * 0.01 - now * 0.001) * 0.5;
             settled = false;
-          } else {
-            const dx = p.tx + Math.sin(now * 0.0011 + p.ph) * 0.9 - p.x;
-            const dy = p.ty + Math.cos(now * 0.0013 + p.ph) * 0.9 - p.y;
-            p.vx = (p.vx + dx * 0.045) * 0.86;
-            p.vy = (p.vy + dy * 0.045) * 0.86;
-            const mx = p.x - mouse.x, my = p.y - mouse.y;
-            const d2 = mx * mx + my * my;
-            if (d2 < 8100) {
-              const d = Math.sqrt(d2) || 1;
-              const f = ((90 - d) / 90) * 2.4;
-              p.vx += (mx / d) * f;
-              p.vy += (my / d) * f;
-            }
-            p.x += p.vx;
-            p.y += p.vy;
+            continue;
           }
+          const dx = p.tx + Math.sin(now * 0.0011 + p.ph) * 0.9 - p.x;
+          const dy = p.ty + Math.cos(now * 0.0013 + p.ph) * 0.9 - p.y;
+          p.vx = (p.vx + dx * 0.045) * 0.86;
+          p.vy = (p.vy + dy * 0.045) * 0.86;
+          push(p, 90, 2.4);
+          p.x += p.vx;
+          p.y += p.vy;
         }
       }
       ctx!.fillStyle = `rgb(${INK})`;
-      for (const p of parts) if (!p.g) { ctx!.globalAlpha = p.a; ctx!.fillRect(p.x, p.y, 1.7, 1.7); }
-      ctx!.fillStyle = `rgb(${GREEN})`;
-      for (const p of parts) if (p.g) { ctx!.globalAlpha = p.a; ctx!.fillRect(p.x, p.y, 1.7, 1.7); }
+      for (const p of letters) if (!p.g) { ctx!.globalAlpha = p.a; ctx!.fillRect(p.x, p.y, 1.8, 1.8); }
+      ctx!.fillStyle = `rgb(${GREENS[1]})`;
+      for (const p of letters) if (p.g) { ctx!.globalAlpha = p.a; ctx!.fillRect(p.x, p.y, 1.8, 1.8); }
       ctx!.globalAlpha = 1;
       if (animate && settled && t > 2500) introDone = true;
     }
@@ -226,7 +240,7 @@ export default function HeroParticles() {
     let resizeTimer = 0;
     const ro = new ResizeObserver(() => {
       clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => { introDone = introDone || parts.length > 0; layout(); }, 150);
+      resizeTimer = window.setTimeout(() => { introDone = introDone || letters.length > 0; layout(); }, 150);
     });
     ro.observe(hero);
 
