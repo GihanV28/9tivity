@@ -1,46 +1,35 @@
-import { Fragment } from "react";
-import { footer } from "@/lib/content";
+import Link from "next/link";
+import { services } from "@/lib/content";
+import { site, whatsappHref } from "@/lib/site";
+import CookieSettings from "@/components/CookieSettings";
 
 export default function Footer() {
   return (
     <footer>
       <div className="fcols">
         <div>
-          <span className="eyebrow">{footer.wordmark}</span>
-          <p>{footer.brandBlurb}</p>
-          <div className="socs">
-            {footer.socials.map((s) => (
-              <a href="#" key={s}>
-                {s}
-              </a>
-            ))}
-          </div>
+          <span className="eyebrow">9tivity</span>
+          <p>Growth plans, digital presence and software for businesses. Based in {site.location}.</p>
         </div>
-        {footer.columns.map((col) => (
-          <div key={col.title}>
-            <h4>{col.title}</h4>
-            <ul>
-              {col.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div>
+          <h2>Services</h2>
+          <ul>
+            {services.map((s) => (
+              <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.name}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {whatsappHref && <li><a href={whatsappHref}>WhatsApp</a></li>}
+            <li><Link href="/privacy">Privacy</Link></li>
+            <CookieSettings />
+          </ul>
+        </div>
       </div>
-      <div className="fwm">{footer.wordmark}</div>
-      <div className="fbot">
-        <span>{footer.copyright}</span>
-        <span>
-          {footer.legal.map((link, i) => (
-            <Fragment key={link.label}>
-              {i > 0 && " · "}
-              <a href={link.href}>{link.label}</a>
-            </Fragment>
-          ))}
-        </span>
-      </div>
+      <div className="fbot"><span>© {new Date().getFullYear()} 9tivity</span></div>
     </footer>
   );
 }
