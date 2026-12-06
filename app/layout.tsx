@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,12 +8,14 @@ import JsonLd from "@/components/JsonLd";
 import { services } from "@/lib/content";
 import { site, socials } from "@/lib/site";
 
+// Archivo for the whole site: the same family as the 9tivity logo. One variable file covers every weight.
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
-const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono", display: "swap" });
 
-const title = "9tivity | Business Growth, SEO and Software in Sri Lanka";
+const title = "9tivity | Outcome-Delivering Growth Firm in Sri Lanka";
 const description =
-  "Growth plans for businesses: business audits, digital presence, content, SEO, AEO, GEO, websites and software. Based in Colombo, Sri Lanka.";
+  "9tivity is an outcome-delivering growth firm in Colombo, Sri Lanka. We get businesses found on Google, Maps and AI answers, and turn that into enquiries.";
+
+const freshReload = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);var top=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};top();addEventListener("DOMContentLoaded",top,{once:true});addEventListener("load",function(){top();requestAnimationFrame(top)},{once:true})}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -25,8 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
       <body>
+        {/* A refresh starts the page fresh from the top: drop any #section from the address and skip the
+            browser restoring the old scroll position. Shared links like /#contact still jump to their section. */}
+        <script dangerouslySetInnerHTML={{ __html: freshReload }} />
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -34,8 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             "@id": `${site.url}/#business`,
             name: site.name,
             url: site.url,
+            logo: `${site.url}/9tivity_monogram_black-on-green.png`,
+            image: `${site.url}/9tivity_wordmark_black-on-white.png`,
             email: site.email,
             description,
+            slogan: "Get found. Get enquiries. Grow.",
             address: { "@type": "PostalAddress", addressLocality: "Colombo", addressCountry: "LK" },
             areaServed: "LK",
             knowsAbout: services.map((s) => s.name),

@@ -42,7 +42,6 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         }}
       />
       <section className="page-head">
-        <p className="eyebrow">Service</p>
         <h1 className="display h-m">{s.title}</h1>
         <p className="lead">{s.answer}</p>
         <div className="hero-cta"><a className="btn" href="#contact">Get a free growth check</a></div>

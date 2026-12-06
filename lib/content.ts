@@ -16,7 +16,7 @@ export const services: Service[] = [
     name: "Business Growth Audit",
     title: "Business Growth Audit for Sri Lankan Businesses",
     description:
-      "A review of your website, search visibility, tracking, Google Business Profile and sales follow-up, ending in a prioritised growth plan.",
+      "A review of your website, search and AI visibility, tracking, Google Business Profile and sales follow-up, ending in a prioritised growth plan.",
     summary: "Find where enquiries and sales are leaking before you spend more on marketing.",
     answer:
       "A business growth audit checks how customers find you, what happens when they arrive and how you follow up. You get a written, prioritised list of what to fix first and why.",
@@ -37,7 +37,7 @@ export const services: Service[] = [
     name: "SEO, AEO and GEO",
     title: "SEO, AEO and GEO Services in Sri Lanka",
     description:
-      "Get found on Google, Google Maps and AI answers. Technical SEO, local SEO, answer and generative engine optimisation, reported monthly.",
+      "Get found on Google, Maps and AI answers. Technical SEO, local SEO, AEO and GEO, reported monthly on mentions, citations and enquiries.",
     summary: "Get found on Google, on Maps and in AI-generated answers.",
     answer:
       "SEO helps your pages rank in search results. AEO (answer engine optimisation) structures content so it can be quoted as a direct answer. GEO (generative engine optimisation) helps AI tools understand and mention your business. They share one foundation: a fast, clear, trustworthy website.",
@@ -56,9 +56,9 @@ export const services: Service[] = [
   {
     slug: "content-creation",
     name: "Content and Digital Presence",
-    title: "Content Creation and Digital Presence in Sri Lanka",
+    title: "Content and Digital Presence in Sri Lanka",
     description:
-      "Content planning, posts, short video and business profile setup that keeps your brand active and feeds enquiries into one funnel.",
+      "Content planning, posts, short video and profile setup that keep your business visible and lead to enquiries, bookings and orders.",
     summary: "Stay visible with content that leads somewhere: an enquiry, a booking or an order.",
     answer:
       "Digital presence is every place a customer checks before trusting you: your website, Google Business Profile and social pages. We keep them consistent, active and connected to a way to enquire.",
@@ -77,9 +77,9 @@ export const services: Service[] = [
   {
     slug: "software-solutions",
     name: "Websites and Software Solutions",
-    title: "Websites, Online Stores and Business Software in Sri Lanka",
+    title: "Websites, Online Stores and Software in Sri Lanka",
     description:
-      "Conversion-focused websites, online stores, web apps and workflow automation built to support how your business sells and operates.",
+      "Websites, online stores, web apps and automation built to turn visits into orders and cut manual work, measured against your numbers.",
     summary: "Websites, stores and tools that turn attention into orders and cut manual work.",
     answer:
       "We build the system your growth plan calls for: a website that collects enquiries, a store that takes orders, or a web app that replaces spreadsheets and repeated manual steps.",
@@ -97,11 +97,68 @@ export const services: Service[] = [
   },
 ];
 
-export const steps = [
-  { title: "Check", text: "A free first look at your website, Google presence and tracking, with the biggest gaps pointed out." },
-  { title: "Audit and plan", text: "A full review with your data, turned into a written growth plan with priorities and a quote." },
-  { title: "Build", text: "We fix the foundations: website, profiles, tracking and any software the plan needs." },
-  { title: "Grow", text: "A monthly cycle of content, search work and campaigns, reviewed against your numbers." },
+export type Step = {
+  title: string;
+  text: string;
+  /** Growth areas the step covers, shown in the homepage process section. */
+  areas: string[];
+  /** What the step produces, revealed per step in the homepage process section. Plain language, no tool names. */
+  items: { name: string; text: string }[];
+};
+
+export const steps: Step[] = [
+  {
+    title: "Check",
+    text: "A free first look at your website, Google presence and tracking, with the biggest gaps pointed out.",
+    areas: ["Data Intelligence"],
+    items: [
+      { name: "Search Visibility Intelligence", text: "How you show up on Google Search, Maps and AI answers today, and which searches you are missing." },
+      { name: "Business Performance Intelligence", text: "A baseline of your traffic, enquiries and sales, so every later change can be measured against it." },
+    ],
+  },
+  {
+    title: "Audit and plan",
+    text: "A full review with your data, turned into a written growth plan with priorities and a quote.",
+    areas: ["Growth Strategy"],
+    items: [
+      { name: "Market Opportunity Intelligence", text: "Who your best customers are, what they look for, and where competitors leave room." },
+      { name: "Customer Behaviour Intelligence", text: "Where visitors hesitate or leave your site before they enquire or buy." },
+      { name: "Revenue & Conversion Intelligence", text: "Which channels and pages actually turn into enquiries and sales, with tracking you can trust." },
+    ],
+  },
+  {
+    title: "Build",
+    text: "We fix the foundations: website, profiles, tracking and any software the plan needs.",
+    areas: ["Technology", "Automation"],
+    items: [
+      { name: "Digital Experience Infrastructure", text: "A fast website or online store built to turn visits into enquiries and orders." },
+      { name: "Lead & Customer Management Systems", text: "One place where every enquiry lands and gets followed up, so none are lost." },
+      { name: "Business Process Automation", text: "Repeated manual steps, such as follow-up messages and reports, handled automatically." },
+    ],
+  },
+  {
+    title: "Grow",
+    text: "A monthly cycle of content, search work and campaigns, reviewed against your numbers.",
+    areas: ["Customer Acquisition", "Optimisation"],
+    items: [
+      { name: "Digital Discoverability", text: "Monthly search and content work, so more of the right people find you on Google, Maps and AI answers." },
+      { name: "Customer Acquisition Systems", text: "Paid campaigns set up to bring in enquiries, judged by what each enquiry costs." },
+      { name: "Growth Performance Optimisation", text: "A monthly review of your numbers, then changes to whatever is not working." },
+    ],
+  },
+];
+
+/** Where the four steps lead, shown at the end of the homepage process flow. */
+export const outcomes = [
+  { name: "Visibility", text: "More of the right people find you on Google, Maps and AI answers. Measured by mentions, citations and search impressions." },
+  { name: "Customers", text: "More enquiries from people ready to buy. Measured by enquiries and what each one costs." },
+  { name: "Efficiency", text: "Fewer manual steps between an enquiry and a sale. Measured by hours of work removed." },
+  { name: "Revenue", text: "Enquiries that turn into sales. Measured against the baseline taken in the first step." },
+];
+
+export const processFaqs = [
+  { q: "Do I have to commit to all four steps?", a: "No. The check is free, and the plan is yours to act on with us, your own team or another supplier." },
+  { q: "Can you guarantee a ranking or an AI mention?", a: "No. Nobody can honestly guarantee a ranking or that an AI tool will mention you. We commit to specific work and report what we measure: mentions, citations and enquiries." },
 ];
 
 export const stack = [
@@ -113,6 +170,9 @@ export const stack = [
 ];
 
 export const faqs = [
+  { q: "What is an outcome-delivering growth firm?", a: "A firm judged on results, not activity. 9tivity agrees the outcomes that matter to your business (visibility, customers, efficiency and revenue), does the work to move them, and reports each month on what we measured: mentions, citations, enquiries and sales against your starting baseline." },
+  { q: "How is 9tivity different from a marketing agency?", a: "An agency is usually paid for activity: posts, ads or hours. We start from the outcome you want, write the plan, deliver the work (content, SEO, AEO, GEO, websites and software) and report against your own numbers, so you can see what each step changed." },
+  { q: "What is AI visibility, or AEO and GEO?", a: "Whether AI tools such as ChatGPT, Gemini and Perplexity mention or cite your business when people ask about what you sell. We check it, improve the content and signals those tools rely on, and track mentions and citations over time." },
   { q: "What is a growth plan?", a: "A written list of what to do over the next few months to win more customers, in priority order, with what each step costs and how it will be measured." },
   { q: "Who do you work with?", a: "Small and growing businesses that want more enquiries, bookings or online orders, in Sri Lanka and remotely." },
   { q: "Where are you based?", a: "Colombo, Sri Lanka." },
