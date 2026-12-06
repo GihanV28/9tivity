@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "What 9tivity collects through this website and why.",
+  description: "What 9tivity collects through this website, why we collect it, and how to see, correct or delete the details you sent us.",
   alternates: { canonical: "/privacy" },
 };
 
