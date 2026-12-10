@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import Contact from "@/components/Contact";
 import Faq from "@/components/Faq";
@@ -53,6 +54,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </ul>
         <h2 className="display h-m sub gap">What we measure</h2>
         <ul className="ticks">{s.measures.map((m) => <li key={m}>{m}</li>)}</ul>
+        {s.caseStudy && (
+          <p className="case-link">
+            <Link href={s.caseStudy.href}>{s.caseStudy.label} <span aria-hidden="true">→</span></Link>
+          </p>
+        )}
       </section>
       <section>
         <h2 className="display h-m sub">Common questions</h2>

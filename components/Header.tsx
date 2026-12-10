@@ -15,6 +15,7 @@ export default function Header() {
       </BrandLink>
       <nav className="nav-mini" aria-label="Main">
         <Link href="/#process">How it works</Link>
+        <Link href="/#work">Our work</Link>
         <Link href="/#about" className="nav-keep">About</Link>
         <Link href="/#faq">FAQ</Link>
         <Link href="/#contact" className="nav-cta">Free growth check</Link>

@@ -7,6 +7,7 @@ import HeroParticles from "@/components/HeroParticles";
 import IntroGate from "@/components/IntroGate";
 import OutcomesNetwork from "@/components/OutcomesNetwork";
 import ProcessFlow from "@/components/ProcessFlow";
+import WorkSection from "@/components/WorkSection";
 import { faqs, outcomes, processFaqs, stack, steps } from "@/lib/content";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -37,6 +38,8 @@ export default function Home() {
       <section id="outcomes" className="light" aria-labelledby="outcomes-h">
         <OutcomesNetwork outcomes={outcomes} headingId="outcomes-h" />
       </section>
+
+      <WorkSection />
 
       <section id="measure">
         <div className="split">

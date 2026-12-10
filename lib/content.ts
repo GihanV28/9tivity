@@ -7,6 +7,8 @@ export type Service = {
   answer: string;
   includes: { title: string; text: string }[];
   measures: string[];
+  /** Optional link to a case study, shown under "What we measure". */
+  caseStudy?: { href: string; label: string };
   faqs: { q: string; a: string }[];
 };
 
@@ -48,6 +50,7 @@ export const services: Service[] = [
       { title: "Store SEO", text: "Product and category pages, plus Merchant Center product feeds." },
     ],
     measures: ["Search Console clicks and impressions", "Ranking for agreed queries", "Calls, direction requests and enquiries"],
+    caseStudy: { href: "/work/diecast-search-growth", label: "See how this looked for Diecast by Fariq" },
     faqs: [
       { q: "Can you guarantee the first position on Google?", a: "No. Nobody can honestly guarantee a ranking. We commit to specific work and report what changed." },
       { q: "How long does SEO take?", a: "Technical fixes can be picked up within weeks. Meaningful ranking and enquiry growth usually takes several months, depending on competition." },

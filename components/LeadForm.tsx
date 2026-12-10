@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { services } from "@/lib/content";
 import { site } from "@/lib/site";
+import { productInterests } from "@/lib/work";
 import { track } from "@/lib/track";
 
 export default function LeadForm({ interest = "" }: { interest?: string }) {
@@ -48,6 +49,7 @@ export default function LeadForm({ interest = "" }: { interest?: string }) {
         <select name="service" defaultValue={interest}>
           <option value="">Not sure yet</option>
           {services.map((s) => <option key={s.slug}>{s.name}</option>)}
+          {productInterests.map((p) => <option key={p}>{p}</option>)}
         </select>
       </label>
       <label className="fg">Your goal<textarea name="message" maxLength={2000} placeholder="For example: more direct bookings, more online orders" /></label>

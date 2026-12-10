@@ -39,7 +39,11 @@ export default function TeamCard({ name, role, bio, photo, initials, tone, sizes
   }, [open]);
 
   const portrait = photo ? (
-    <Image src={photo} alt={`Portrait of ${name}`} fill sizes={sizes} />
+    <>
+      <Image src={photo} alt={`Portrait of ${name}`} fill sizes={sizes} />
+      {/* Pre-blurred copy: only its opacity changes when the bio opens, so the blur is never animated. */}
+      {bio && <Image src={photo} alt="" aria-hidden="true" className="tm-blur" fill sizes={sizes} />}
+    </>
   ) : (
     <span className="tm-initials" data-tone={tone} aria-hidden="true">{initials}</span>
   );
@@ -51,6 +55,7 @@ export default function TeamCard({ name, role, bio, photo, initials, tone, sizes
           ref={btn}
           type="button"
           className="tm-frame has-bio"
+          data-tone={tone}
           aria-expanded={open}
           aria-controls={panel}
           aria-label={`${name}: ${open ? "hide" : "show"} bio`}
@@ -64,7 +69,7 @@ export default function TeamCard({ name, role, bio, photo, initials, tone, sizes
           </span>
         </button>
       ) : (
-        <div className="tm-frame">{portrait}</div>
+        <div className="tm-frame" data-tone={tone}>{portrait}</div>
       )}
       <h3 className="tm-name">{name}</h3>
       <p className="tm-role">{role}</p>
