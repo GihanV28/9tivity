@@ -24,6 +24,10 @@ export default function Footer() {
           <h2>Company</h2>
           <ul>
             <li><Link href="/#process">How it works</Link></li>
+            <li><Link href="/#work">Our work</Link></li>
+            <li><Link href="/work/diecast-search-growth">Case study: Diecast by Fariq</Link></li>
+            <li><Link href="/products/9orm">9ORM</Link></li>
+            <li><Link href="/products/9connect">9Connect</Link></li>
             <li><Link href="/#about">About</Link></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <CookieSettings />
