@@ -3,7 +3,19 @@
 Set variables in Vercel (Project > Settings > Environment Variables), then redeploy.
 
 ## 1. Enquiry form (do this first)
-The form posts JSON to `LEAD_WEBHOOK_URL` and shows success only if the reply is `{"ok": true}`.
+The form shows success only when at least one configured channel delivered the enquiry. Use Resend (email),
+the Google Sheet webhook (a log you can sort and filter), or both.
+
+### Option A: Resend (email to info@9tivity.com)
+1. Sign up at resend.com, then Domains > Add domain > `9tivity.com`.
+2. Add the DNS records Resend shows (an MX and TXT on `send.9tivity.com`, and a DKIM TXT) at your DNS host, then Verify.
+3. API Keys > Create API key with "Sending access" for 9tivity.com.
+4. In Vercel set `RESEND_API_KEY`. Optional: `LEAD_EMAIL_TO` (default info@9tivity.com) and `LEAD_EMAIL_FROM`
+   (default "9tivity website <info@9tivity.com>"; the address must be on the verified domain). Redeploy.
+5. Send a test enquiry. Replying to the email replies to the visitor.
+
+### Option B: Google Sheet webhook
+The form posts JSON to `LEAD_WEBHOOK_URL`, which must reply `{"ok": true}`.
 
 Free option using a Google Sheet: create a sheet, open Extensions > Apps Script, paste the code below,
 set your own secret, then Deploy > New deployment > Web app (execute as you, access: anyone).
