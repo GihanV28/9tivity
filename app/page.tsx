@@ -18,7 +18,7 @@ export default function Home() {
       <IntroGate />
       <section id="hero">
         <HeroParticles />
-        <p className="kicker">Outcome-delivering growth firm in Colombo, Sri Lanka</p>
+        <p className="kicker">Outcome-delivering growth firm for your business</p>
         <h1 className="display h-xl">Get found.<br />Get enquiries.<br /><span className="acc">Grow.</span></h1>
         <p className="lead">9tivity is an outcome-delivering growth firm. We plan the work, deliver it (digital presence, content, SEO, AEO and GEO, websites and software) and measure it against your numbers.</p>
         <div className="hero-cta">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { introScript } from "@/components/IntroGate";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -27,11 +28,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         {/* A refresh starts the page fresh from the top: drop any #section from the address and skip the
             browser restoring the old scroll position. Shared links like /#contact still jump to their section. */}
         <script dangerouslySetInnerHTML={{ __html: freshReload }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <JsonLd
           data={{
             "@context": "https://schema.org",
