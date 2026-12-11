@@ -118,6 +118,7 @@ export default function OutcomesNetwork({ outcomes, headingId }: { outcomes: Out
   const targets = (i: number) => [nodes.current[i], groups.current[i]].filter(Boolean) as Element[];
   const startFloat = (i: number) => {
     floats.current[i]?.forEach((t) => t.kill());
+    if (!targets(i).length) return void (floats.current[i] = []);
     const f = FLOAT[i];
     const common = { ease: "sine.inOut", yoyo: true, repeat: -1, paused: !visible.current } as const;
     floats.current[i] = [
@@ -143,8 +144,10 @@ export default function OutcomesNetwork({ outcomes, headingId }: { outcomes: Out
         floats.current.forEach((pair) => pair?.forEach((t) => t.kill()));
         floats.current = [];
         FLOAT.forEach((_, i) => {
-          gsap.killTweensOf(targets(i));
-          gsap.set(targets(i), { clearProps: "transform" });
+          const t = targets(i);
+          if (!t.length) return; // already unmounted
+          gsap.killTweensOf(t);
+          gsap.set(t, { clearProps: "transform" });
         });
       };
     });
@@ -160,7 +163,8 @@ export default function OutcomesNetwork({ outcomes, headingId }: { outcomes: Out
     if (active !== null && active !== prev) {
       floats.current[active]?.forEach((t) => t.kill());
       floats.current[active] = [];
-      gsap.to(targets(active), { x: 0, y: 0, duration: 0.45, ease: "power3.out", overwrite: true });
+      const t = targets(active);
+      if (t.length) gsap.to(t, { x: 0, y: 0, duration: 0.45, ease: "power3.out", overwrite: true });
     }
     prevActive.current = active;
     // eslint-disable-next-line react-hooks/exhaustive-deps
