@@ -46,7 +46,7 @@ Send a test enquiry and confirm both the row and the email arrive.
 | Tag Manager | Set `NEXT_PUBLIC_GTM_ID`. Do not add a GA4 tag in the container. |
 | Clarity | Set `NEXT_PUBLIC_CLARITY_ID`. |
 | GA4 | Create a web stream, set `NEXT_PUBLIC_GA4_ID`. Mark `generate_lead`, `contact_whatsapp`, `contact_email` as key events. |
-| Search Console | Add a Domain property (DNS record in Vercel), submit `/sitemap.xml`. `GOOGLE_SITE_VERIFICATION` is only needed for a URL-prefix property. |
+| Search Console | Add a Domain property (DNS record in Vercel), submit `/sitemap.xml`. A URL-prefix property for https://www.9tivity.com/ is verified by the meta tag in `app/layout.tsx`; keep it. GA4 and GTM IDs default in `components/Tracking.tsx`; env vars override them. |
 | Meta Pixel | Create in Events Manager, set `NEXT_PUBLIC_META_PIXEL_ID`, check `Lead` and `Contact` in Test Events. |
 | Google Business Profile | Create as a service-area business if clients do not visit you. Use the same name, email and phone as the site. |
 | Merchant Center | Not needed for 9tivity itself (it lists products, not services). Use it for client online stores. |

@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   title: { default: title, template: "%s | 9tivity" },
   description,
   openGraph: { title, description, url: "/", siteName: site.name, type: "website", locale: "en_LK" },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "utNdjHfZ5MgvzBia2xTzg_UA-sN7pLecJ-HCQ9-xMmQ" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

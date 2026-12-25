@@ -4,9 +4,11 @@ import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { track } from "@/lib/track";
 
-const GA = process.env.NEXT_PUBLIC_GA4_ID ?? "";
+// Public IDs, used on production builds when no env var is set.
+const LIVE = process.env.NODE_ENV === "production";
+const GA = process.env.NEXT_PUBLIC_GA4_ID || (LIVE ? "G-KQ1Q84T6S8" : "");
 const PIXEL = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
-const GTM = process.env.NEXT_PUBLIC_GTM_ID ?? "";
+const GTM = process.env.NEXT_PUBLIC_GTM_ID || (LIVE ? "GTM-WKT2822H" : "");
 const CLARITY = process.env.NEXT_PUBLIC_CLARITY_ID ?? "";
 const KEY = "9t-consent";
 const EVENT = "9t-consent-change";
