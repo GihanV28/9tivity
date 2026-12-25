@@ -13,6 +13,8 @@ export const socials = [
   { name: "YouTube", url: "https://www.youtube.com/@9tivity" },
   { name: "Facebook", url: "https://www.facebook.com/share/1A4S6vs3xX/" },
   { name: "LinkedIn", url: "https://www.linkedin.com/company/9tivity/" },
+  { name: "X", url: "https://x.com/9tivity" },
+  { name: "TikTok", url: "https://www.tiktok.com/@9tivity" },
 ] as const;
 
 export const whatsappHref = site.whatsapp
