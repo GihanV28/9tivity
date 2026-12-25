@@ -52,6 +52,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             sameAs: socials.map((s) => s.url),
           }}
         />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "@id": `${site.url}/#website`,
+            name: site.name,
+            url: site.url,
+            publisher: { "@id": `${site.url}/#business` },
+          }}
+        />
         <Header />
         <main>{children}</main>
         <Footer />

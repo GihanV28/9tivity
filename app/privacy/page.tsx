@@ -16,9 +16,9 @@ export default function Privacy() {
       <h2>Why</h2>
       <p>To reply to you, prepare your growth check and see which of our marketing leads to enquiries.</p>
       <h2>Analytics and advertising cookies</h2>
-      <p>If you allow them, Google Analytics and Meta Pixel record how you use this site. They stay off unless you allow them, and you can change your choice using Cookie settings in the footer.</p>
+      <p>If you allow them, Google Analytics, Google Tag Manager, Microsoft Clarity and Meta Pixel record how you use this site, including clicks and scrolling. They stay off unless you allow them, and you can change your choice using Cookie settings in the footer.</p>
       <h2>Service providers</h2>
-      <p>The site is hosted on Vercel. Enquiries and analytics data are processed by the providers we use to receive and measure them, including Google and Meta.</p>
+      <p>The site is hosted on Vercel. Enquiries and analytics data are processed by the providers we use to receive and measure them, including Google, Microsoft and Meta.</p>
       <h2>Your choices</h2>
       <p>To see, correct or delete your details, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     </section>

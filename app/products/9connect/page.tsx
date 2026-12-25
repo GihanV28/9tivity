@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
@@ -61,6 +62,7 @@ const later = [
 export default function ConnectPage() {
   return (
     <>
+      <Breadcrumbs name="9Connect" path={path} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

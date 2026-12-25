@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Contact from "@/components/Contact";
@@ -51,6 +52,7 @@ const modules = [
 export default function OrmPage() {
   return (
     <>
+      <Breadcrumbs name="9ORM" path={path} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

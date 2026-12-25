@@ -43,6 +43,8 @@ Send a test enquiry and confirm both the row and the email arrive.
 ## 2. Measurement
 | Tool | Action |
 |---|---|
+| Tag Manager | Set `NEXT_PUBLIC_GTM_ID`. Do not add a GA4 tag in the container. |
+| Clarity | Set `NEXT_PUBLIC_CLARITY_ID`. |
 | GA4 | Create a web stream, set `NEXT_PUBLIC_GA4_ID`. Mark `generate_lead`, `contact_whatsapp`, `contact_email` as key events. |
 | Search Console | Add a Domain property (DNS record in Vercel), submit `/sitemap.xml`. `GOOGLE_SITE_VERIFICATION` is only needed for a URL-prefix property. |
 | Meta Pixel | Create in Events Manager, set `NEXT_PUBLIC_META_PIXEL_ID`, check `Lead` and `Contact` in Test Events. |

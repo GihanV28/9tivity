@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Contact from "@/components/Contact";
@@ -64,6 +65,7 @@ const next = [
 export default function DiecastCaseStudy() {
   return (
     <>
+      <Breadcrumbs name="Diecast by Fariq case study" path={path} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
