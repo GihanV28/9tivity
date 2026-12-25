@@ -14,7 +14,7 @@ const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", displa
 
 const title = "9tivity | Outcome-Delivering Growth Firm in Sri Lanka";
 const description =
-  "9tivity is an outcome-delivering growth firm in Colombo, Sri Lanka. We get businesses found on Google, Maps and AI answers, and turn that into enquiries.";
+  "SEO, AI Visibility and Growth Agency. We help businesses get found in Google, ChatGPT, AI search & provide software solutions then turn visits into customers.";
 
 const freshReload = `(function(){try{var n=performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload")return;history.scrollRestoration="manual";if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);var top=function(){window.scrollTo({top:0,left:0,behavior:"instant"})};top();addEventListener("DOMContentLoaded",top,{once:true});addEventListener("load",function(){top();requestAnimationFrame(top)},{once:true})}catch(e){}})();`;
 
